@@ -112,7 +112,7 @@ export default function PortalPage() {
     <main className="portal-page">
       <header className="portal-top">
         <Link className="brand" href="/"><span className="brand-mark">A<span>.</span></span><span className="brand-name">AGRIUSSEIRA<small>USSEIRA · ÓBIDOS</small></span></Link>
-        <Link className="portal-back" href="/">← Página inicial</Link>
+        <div className="portal-top-actions"><Link className="portal-back" href="/descobrir">Descobrir a feira ↗</Link><Link className="portal-back" href="/">← Página inicial</Link></div>
       </header>
 
       <section className="portal-shell portal-shell-new">
