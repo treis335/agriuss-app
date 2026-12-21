@@ -6,8 +6,8 @@ type Props={booths:Booth[];selectedId:string;selectedZone:string;zoom:number;onS
 const colors={Disponível:0xb8d68b,Reservado:0xe8c36c,Ocupado:0x9ca99a};
 const mat=(color:number,roughness=.86)=>new THREE.MeshStandardMaterial({color,roughness});
 export default function FairMap3D({booths,selectedId,selectedZone,zoom,onSelectStand,onSelectZone,onManualInteract,autoTour,firstPerson}:Props){
- const host=useRef<HTMLDivElement>(null),api=useRef<{camera:THREE.PerspectiveCamera;target:THREE.Vector3;renderer:THREE.WebGLRenderer}|null>(null),radius=useRef(43),zoomRef=useRef(zoom),stands=useRef<Map<string,THREE.Group>>(new Map()),zones=useRef<Map<string,THREE.Group>>(new Map()),firstRef=useRef(firstPerson);
- firstRef.current=firstPerson;
+ const host=useRef<HTMLDivElement>(null),api=useRef<{camera:THREE.PerspectiveCamera;target:THREE.Vector3;renderer:THREE.WebGLRenderer}|null>(null),radius=useRef(43),zoomRef=useRef(zoom),stands=useRef<Map<string,THREE.Group>>(new Map()),zones=useRef<Map<string,THREE.Group>>(new Map()),firstRef=useRef(firstPerson),autoTourRef=useRef(autoTour);
+ firstRef.current=firstPerson;autoTourRef.current=autoTour;
  useEffect(()=>{
   const root=host.current;if(!root)return;
   let disposed=false,frame=0,dragging=false,moved=false,touchLooking=false,lastX=0,lastY=0,theta=-.68,phi=1.02,yaw=0,pitch=0,joystickPointer:number|null=null;
