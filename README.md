@@ -39,6 +39,7 @@ The product is evolving from a promotional website into a shared event portal fo
 
 ### Public journeys
 - Main event presentation and discovery.
+- Guided portal at `/portal`: seven plain-language participation paths (visitor, exhibitor, sponsor, producer, activity idea, partner and organizing team), with contextual next steps and a simple FAQ. Selection is interactive and keyboard-accessible.
 - Dedicated sponsor conversion journey at `/patrocinar`: value proposition, partnership benefits, indicative sponsorship levels without invented prices, conversion steps and an expression-of-interest form.
 - Portal entry point at `/portal`, segmenting visitors, exhibitors, sponsors, partners and organizers.
 - Future public modules: programme, exhibitors, partners, visitor information, map, news and FAQs.
@@ -93,3 +94,10 @@ The visual identity should feel contemporary, confident and rooted in the agricu
 ## Important
 
 The thematic areas and copy currently shown on the website are positioning concepts, not a confirmed event programme. All operational decisions remain subject to the organizing association's approval and the required authorizations.
+
+
+### Usability direction
+- Use plain European Portuguese, short sentences and familiar labels; avoid unexplained technical terms.
+- Let people choose their goal before showing detailed information.
+- Clearly distinguish confirmed facts from proposals and unavailable features.
+- Interactive portal selection and FAQ are client-side only; no personal data is submitted or stored.
