@@ -38,7 +38,7 @@ The contact form is currently a front-end interaction only. Before production, c
 The product is evolving from a promotional website into a shared event portal for visitors, exhibitors, sponsors, partners and the organizing team.
 
 ### Public journeys
-- Experimental interactive fair map at `/mapa-feira`: CSS isometric 3D-style site plan with selectable stands, available/reserved/occupied filters, exhibitor details, dimensions and illustrative prices, plus a top-down view. All inventory, prices, exhibitors and layout are fictional placeholders; no booking or data collection is active.
+- Experimental interactive fair map at `/mapa-feira`: CSS isometric 3D-style site plan with selectable stands and thematic zones, search, availability counters, available/reserved/occupied filters, exhibitor details, dimensions, illustrative prices, zoom controls and a top-down view. All inventory, prices, exhibitors and layout are fictional placeholders; no booking or data collection is active.
 - Visitor guide at `/visitar`, with practical-information placeholders and a plain-language FAQ. Dates, entry conditions, parking, exact access and accessibility details remain explicitly unconfirmed until validated by the organization.
 - Dedicated participation hub at `/participar`, presenting five plain-language ways to get involved: exhibit, produce, sponsor, propose an activity or help the team. It clearly states that dates and conditions are not yet announced and that current forms are demonstrative only.
 - Main event presentation and discovery.
@@ -106,3 +106,9 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Let people choose their goal before showing detailed information.
 - Clearly distinguish confirmed facts from proposals and unavailable features.
 - Interactive portal selection and FAQ are client-side only; no personal data is submitted or stored.
+
+
+### Interactive map prototype — latest iteration
+- Added searchable stand inventory and live counters for available, reserved and occupied example spaces.
+- Added zoom in/out/reset controls and selectable thematic areas for machinery, gastronomy and activities.
+- Zone descriptions and all stand data remain illustrative. No real availability, booking, payment or data storage is connected.
