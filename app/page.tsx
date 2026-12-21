@@ -1,36 +1,12 @@
 "use client";
 
-import { useState } from "react";
-
-const themes = [
-  {
-    number: "01",
-    title: "Máquinas & tecnologia",
-    description: "Equipamentos, maquinaria e soluções que estão a transformar o trabalho no campo.",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1400&q=85",
-    className: "theme-large",
-  },
-  {
-    number: "02",
-    title: "Empresas & inovação",
-    description: "Marcas, serviços e novas ideias para uma agricultura mais preparada para o futuro.",
-    image: "https://images.unsplash.com/photo-1499529112087-3cb3b73 дуня?auto=format&fit=crop&w=1000&q=85",
-    className: "",
-  },
-  {
-    number: "03",
-    title: "Produtores & território",
-    description: "Quem produz, transforma e dá identidade à agricultura da nossa região.",
-    image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1000&q=85",
-    className: "",
-  },
-];
+import { useState, type FormEvent } from "react";
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
   }
