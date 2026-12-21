@@ -13,7 +13,7 @@ export default function ParticiparPage() {
     <main className="participate-page">
       <header className="portal-top">
         <Link className="brand" href="/"><span className="brand-mark">A<span>.</span></span><span className="brand-name">AGRIUSSEIRA<small>USSEIRA · ÓBIDOS</small></span></Link>
-        <div className="portal-top-actions"><Link className="portal-back" href="/novidades">Novidades ↗</Link><Link className="portal-back" href="/portal">Portal ↗</Link><Link className="portal-back" href="/">← Início</Link></div>
+        <div className="portal-top-actions"><Link className="portal-back" href="/visitar">Visitar ↗</Link><Link className="portal-back" href="/novidades">Novidades ↗</Link><Link className="portal-back" href="/portal">Portal ↗</Link><Link className="portal-back" href="/">← Início</Link></div>
       </header>
 
       <section className="participate-hero">

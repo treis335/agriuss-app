@@ -24,6 +24,7 @@ export default function Home() {
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           <a href="#sobre" onClick={() => setMenuOpen(false)}>A feira</a>
           <a href="/descobrir" onClick={() => setMenuOpen(false)}>Descobrir</a>
+          <a href="/visitar" onClick={() => setMenuOpen(false)}>Planear visita</a>
           <a href="/novidades" onClick={() => setMenuOpen(false)}>Novidades</a>
           <a href="/participar" onClick={() => setMenuOpen(false)}>Participar</a>
           <a href="/portal" onClick={() => setMenuOpen(false)}>Portal</a>
