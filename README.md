@@ -38,6 +38,7 @@ The contact form is currently a front-end interaction only. Before production, c
 The product is evolving from a promotional website into a shared event portal for visitors, exhibitors, sponsors, partners and the organizing team.
 
 ### Public journeys
+- Experimental interactive fair map at `/mapa-feira`: CSS isometric 3D-style site plan with selectable stands and thematic zones, search, availability counters, available/reserved/occupied filters, exhibitor details, dimensions, illustrative prices, zoom controls and a top-down view. All inventory, prices, exhibitors and layout are fictional placeholders; no booking or data collection is active.
 - Visitor guide at `/visitar`, with practical-information placeholders and a plain-language FAQ. Dates, entry conditions, parking, exact access and accessibility details remain explicitly unconfirmed until validated by the organization.
 - Dedicated participation hub at `/participar`, presenting five plain-language ways to get involved: exhibit, produce, sponsor, propose an activity or help the team. It clearly states that dates and conditions are not yet announced and that current forms are demonstrative only.
 - Main event presentation and discovery.
@@ -105,3 +106,23 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Let people choose their goal before showing detailed information.
 - Clearly distinguish confirmed facts from proposals and unavailable features.
 - Interactive portal selection and FAQ are client-side only; no personal data is submitted or stored.
+
+
+### Interactive map prototype — latest iteration
+- Added searchable stand inventory and live counters for available, reserved and occupied example spaces.
+- Added zoom in/out/reset controls and selectable thematic areas for machinery, gastronomy and activities.
+- Zone descriptions and all stand data remain illustrative. No real availability, booking, payment or data storage is connected.
+
+
+### Immersive fair map — motion pass
+- Added an optional ambient camera drift in the isometric view, subtle moving light, atmospheric particles and soft animated shadows.
+- Added gentle movement to the tractor display, activity and food zones, stand selection and road markings.
+- Added a one-tap motion toggle and respected the operating system's reduced-motion preference.
+- This remains a lightweight CSS/isometric prototype, not a surveyed or physically accurate 3D model. A true WebGL/Three.js scene can follow once the real site dimensions and layout are available.
+
+
+### Real-time 3D map prototype
+- Added a dedicated Three.js scene with perspective camera, lighting, fog, shadows, terrain, roads, trees, exhibition stands, activity/food areas and simplified tractor models.
+- Added pointer orbit controls, wheel zoom, selectable stands and selectable thematic zones.
+- Kept the CSS isometric/top-down views as lightweight alternatives.
+- This remains a conceptual model: all geometry and stand data are illustrative and must be replaced with a measured site plan before operational use.
