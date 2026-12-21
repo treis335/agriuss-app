@@ -142,3 +142,11 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Adicionados pequenos elementos de escala humana ao recinto: iluminação, bancos e bandeirolas.
 - Incluído um movimento vertical muito subtil da câmara durante a caminhada para reforçar a sensação de deslocação.
 - Estes elementos continuam a ser ilustrativos; a disposição do recinto não representa uma planta técnica validada.
+
+
+### Atmosfera e detalhe visual do recinto
+- Substituída a superfície lisa do terreno por uma textura procedural de relva, com variação subtil de cor e pequenos tufos nas margens.
+- Melhorados os stands com coberturas de lona, testeira frontal, balcões e caixas de exposição para lhes dar escala e aspeto de feira.
+- Ajustada a altura dos visitantes para aproximar os pés do nível do terreno e alinhada a orientação dos modelos com o sentido de marcha.
+- Reduzida a intensidade das luzes decorativas para uma iluminação mais natural.
+- Texturas e elementos são gerados localmente na cena; continuam a ser representações ilustrativas e não correspondem à implantação real do recinto.
