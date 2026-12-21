@@ -164,3 +164,11 @@ The thematic areas and copy currently shown on the website are positioning conce
 - As nuvens projetam sombras suaves que se deslocam sobre o terreno.
 - Criado um efeito discreto de poeira junto à exposição de maquinaria, com partículas reutilizadas para limitar o custo de renderização.
 - Estes efeitos são puramente atmosféricos e não simulam condições meteorológicas reais.
+
+
+### Mobile and interaction polish — December 2026
+- Added a touch joystick for first-person movement on phones and tablets; dragging on the right side of the scene adjusts the camera view.
+- Reduced rendering pixel ratio and disabled real-time shadows on small screens to improve battery use and frame rate.
+- Improved mobile control sizing and fullscreen layout spacing.
+- Made stand and zone selections toggle off when tapped again, with a clear empty-selection state.
+- Manual interaction pauses ambient map rotation so the scene does not keep moving while someone is trying to inspect it.
