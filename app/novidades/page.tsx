@@ -1,0 +1,26 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+const updates = [
+ {id:"associacao",status:"confirmado",label:"BASE DO PROJETO",number:"01",title:"A associação já existe",text:"A iniciativa conta com uma associação constituída, que serve de base à organização da Agriusseira.",icon:"✳"},
+ {id:"terreno",status:"confirmado",label:"LOCAL",number:"02",title:"Existe terreno disponível",text:"A organização já dispõe de terreno para preparar a feira. A configuração, dimensão e condições do espaço ainda serão estudadas.",icon:"⌖"},
+ {id:"equipa",status:"confirmado",label:"PESSOAS",number:"03",title:"A equipa está definida",text:"Existe uma equipa para levar o projeto em frente. O trabalho agora é transformar a ideia num plano concreto.",icon:"♡"},
+ {id:"datas",status:"preparacao",label:"PRÓXIMO PASSO",number:"04",title:"Datas e duração",text:"As datas e a duração da primeira edição ainda não foram anunciadas. Serão comunicadas quando estiverem aprovadas.",icon:"◷"},
+ {id:"programa",status:"preparacao",label:"PROGRAMA",number:"05",title:"Áreas e atividades",text:"Estamos a explorar temas, demonstrações e experiências que possam fazer parte da feira. Ainda não existe programa confirmado.",icon:"✳"},
+ {id:"participantes",status:"preparacao",label:"PARTICIPAÇÃO",number:"06",title:"Expositores e parceiros",text:"A feira está a preparar a forma de receber empresas, produtores, parceiros e propostas de atividades.",icon:"↗"}
+];
+export default function NovidadesPage(){
+ const [filter,setFilter]=useState("todas");
+ const visible=updates.filter(item=>filter==="todas"||item.status===filter);
+ return <main className="updates-page">
+  <header className="portal-top"><Link className="brand" href="/"><span className="brand-mark">A<span>.</span></span><span className="brand-name">AGRIUSSEIRA<small>USSEIRA · ÓBIDOS</small></span></Link><div className="portal-top-actions"><Link className="portal-back" href="/portal">Participar ↗</Link><Link className="portal-back" href="/">← Início</Link></div></header>
+  <section className="updates-hero"><div className="updates-hero-copy"><span className="portal-eyebrow"><span className="portal-live-dot"/> O CAMINHO ATÉ 2027</span><h1>Estamos a<br/>cultivar algo<br/><em>especial.</em></h1><p>A Agriusseira está a ganhar forma. Aqui pode acompanhar o que já está confirmado e aquilo que estamos a preparar.</p><span className="updates-date">ACOMPANHE A CONSTRUÇÃO DA FEIRA</span></div><div className="updates-hero-photo" role="img" aria-label="Campo agrícola ao nascer do sol"/></section>
+  <section className="updates-content"><div className="updates-heading"><div><span className="portal-eyebrow">DIÁRIO DA AGRIUSSEIRA</span><h2>Cada passo conta.</h2></div><p>Preferimos partilhar informação verdadeira, mesmo que ainda haja muito por decidir. Assim, todos sabem em que ponto estamos.</p></div>
+   <div className="updates-legend"><div className="updates-filter" role="group" aria-label="Filtrar novidades"><button type="button" className={filter==="todas"?"active":""} onClick={()=>setFilter("todas")}>Tudo <span>06</span></button><button type="button" className={filter==="confirmado"?"active":""} onClick={()=>setFilter("confirmado")}>Confirmado <span>03</span></button><button type="button" className={filter==="preparacao"?"active":""} onClick={()=>setFilter("preparacao")}>Em preparação <span>03</span></button></div><span className="updates-honesty"><i/> Informação transparente</span></div>
+   <div className="updates-list" aria-live="polite">{visible.map(item=><article className="updates-item" key={item.id}><div className="updates-item-number">{item.number}</div><div className="updates-item-icon">{item.icon}</div><div className="updates-item-copy"><span className="updates-item-label">{item.label}</span><h3>{item.title}</h3><p>{item.text}</p></div><span className={item.status==="confirmado"?"updates-status confirmed":"updates-status pending"}>{item.status==="confirmado"?"Confirmado":"Em preparação"}</span></article>)}</div>
+   <p className="updates-footnote">Esta página será atualizada à medida que a organização confirmar novas informações. Não existem ainda datas, programa, preços ou participantes anunciados.</p>
+  </section>
+  <section className="updates-cta"><span className="portal-eyebrow">TAMBÉM PODE FAZER PARTE</span><h2>O próximo capítulo<br/><em>pode começar consigo.</em></h2><p>É produtor, empresa, associação ou simplesmente tem uma ideia? Queremos conhecer pessoas que queiram fazer parte desta iniciativa.</p><Link href="/portal" className="discover-cta-link">Descobrir como participar <span>↗</span></Link></section>
+  <footer className="site-footer"><Link className="brand footer-brand" href="/"><span className="brand-mark">A<span>.</span></span><span className="brand-name">AGRIUSSEIRA<small>USSEIRA · ÓBIDOS</small></span></Link><span className="footer-tagline">O mundo da agricultura encontra-se aqui.</span><span className="footer-year">© AGRIUSSEIRA 2027</span><Link className="back-top" href="/">PÁGINA INICIAL ↑</Link></footer>
+ </main>;
+}
