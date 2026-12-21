@@ -33,6 +33,35 @@ No environment variables are required for the initial landing page.
 
 The contact form is currently a front-end interaction only. Before production, connect it to a secure API route and an email/CRM provider, add server-side validation, spam protection and privacy information.
 
+## Platform direction
+
+The product is evolving from a promotional website into a shared event portal for visitors, exhibitors, sponsors, partners and the organizing team.
+
+### Public journeys
+- Main event presentation and discovery.
+- Dedicated sponsor conversion journey at `/patrocinar`: value proposition, partnership benefits, indicative sponsorship levels without invented prices, conversion steps and an expression-of-interest form.
+- Portal entry point at `/portal`, segmenting visitors, exhibitors, sponsors, partners and organizers.
+- Future public modules: programme, exhibitors, partners, visitor information, map, news and FAQs.
+
+### Sponsor funnel
+1. Awareness: explain the fair's purpose and regional ambition.
+2. Consideration: communicate audience value, visibility opportunities and relationship benefits without claiming unverified reach.
+3. Selection: present partnership levels as discussion frameworks, not confirmed price lists.
+4. Conversion: collect company, contact, objectives and preferred partnership level.
+5. Qualification: organizing team reviews fit, needs and available inventory.
+6. Proposal: prepare a tailored offer and negotiate deliverables.
+7. Closing: confirm terms in writing and record the partnership.
+8. Activation: collect brand assets, approve placements and track agreed deliverables.
+
+The current sponsor form is a front-end prototype only. It does not transmit or store personal data. Do not treat a visual success state as a real submission.
+
+### Platform modules planned
+- Public website and visitor information.
+- Exhibitor and sponsor applications.
+- Activity proposals and programme management.
+- Private organizer workspace for applications, exhibitors, partnerships, tasks, site zones, documents, finances and content.
+- Role-based access and audit trail, to be implemented with a real backend before handling personal or financial data.
+
 ## Website structure
 
 - Hero and event positioning
