@@ -532,3 +532,15 @@ h1 em,h2 em{font-style:normal;color:var(--lime)}
 .fair-map-toggle button{white-space:nowrap}
 @media(max-width:1050px){.fair-map-canvas.is-immersive{height:600px}}
 @media(max-width:650px){.fair-map-canvas.is-immersive{height:480px}.fair-map-3d-hint{left:8px;right:8px;bottom:8px;text-align:center;font-size:8px;padding:9px 7px}.fair-map-toggle{flex-wrap:wrap;border-radius:12px}.fair-map-toggle button{font-size:9px;padding:9px 10px}}
+
+/* First-person fair walk and fullscreen experience */
+.fair-map-zoom-controls button.active{background:#d4ef6a;color:#243b29}
+.fair-map-layout:fullscreen{width:100vw;height:100dvh;max-height:100dvh;overflow:hidden;background:#e8ecdf;padding:14px;gap:14px;grid-template-columns:minmax(0,1fr) 300px}
+.fair-map-layout:fullscreen .fair-map-canvas-wrap{min-height:0;height:100%;display:flex;flex-direction:column}
+.fair-map-layout:fullscreen .fair-map-canvas.is-immersive{height:calc(100dvh - 60px);min-height:0;flex:1}
+.fair-map-layout:fullscreen .fair-map-side{max-height:calc(100dvh - 28px);overflow:auto}
+.fair-map-layout:fullscreen .fair-map-zone-info,.fair-map-layout:fullscreen .fair-map-legend{flex-shrink:0}
+.fair-map-3d-host.is-pointer-locked canvas{cursor:none}
+.fair-map-3d-scene:has(.fair-map-3d-host.is-pointer-locked):after{content:"";position:absolute;z-index:6;left:50%;top:50%;width:8px;height:8px;border:1px solid rgba(255,255,255,.9);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px rgba(30,48,34,.35);pointer-events:none}
+@media(max-width:850px){.fair-map-layout:fullscreen{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:7px;gap:7px}.fair-map-layout:fullscreen .fair-map-canvas.is-immersive{height:calc(100dvh - 190px)}.fair-map-layout:fullscreen .fair-map-side{max-height:175px;padding:10px;overflow:auto}.fair-map-layout:fullscreen .fair-map-list{max-height:85px}.fair-map-layout:fullscreen .fair-map-detail{display:none}}
+@media(max-width:650px){.fair-map-layout:fullscreen .fair-map-canvas.is-immersive{height:calc(100dvh - 175px)}.fair-map-zoom-controls{flex-wrap:wrap;max-width:calc(100% - 16px)}.fair-map-zoom-controls button{font-size:9px;padding:0 8px}}
