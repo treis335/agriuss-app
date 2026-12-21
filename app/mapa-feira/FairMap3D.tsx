@@ -70,7 +70,7 @@ export default function FairMap3D({booths,selectedId,selectedZone,zoom,onSelectS
    }else if(autoTour&&!dragging){theta=-.68+Math.sin(t*.09)*.09;updateOrbit()}
    // Brisa nas nuvens e luz solar ligeiramente variável, sem mudanças bruscas de tempo.
    cloudGroups.forEach((cloud,i)=>{cloud.position.x+=dt*(.24+(i%3)*.09);if(cloud.position.x>52)cloud.position.x=-52;cloud.position.z+=Math.sin(t*.035+i)*dt*.025});
-   const daylight=.96+Math.sin(t*.025)*.035;sun.intensity=3.0*daylight;fill.intensity=.72*daylight;sun.position.set(-18+Math.sin(t*.018)*2,34,15);sunDisc.material.rotation&&sunDisc.material.rotation.set(0,0,0);
+   const daylight=.96+Math.sin(t*.025)*.035;sun.intensity=3.0*daylight;fill.intensity=.72*daylight;sun.position.set(-18+Math.sin(t*.018)*2,34,15);
    vehicles.forEach(v=>{v.root.position[v.axis]+=v.speed*dt;if(v.speed>0&&v.root.position[v.axis]>v.end)v.root.position[v.axis]=v.start;if(v.speed<0&&v.root.position[v.axis]<v.end)v.root.position[v.axis]=v.start;v.wheels.forEach(w=>w.rotation.z+=v.speed*dt*2.5)});
    walkers.forEach((g,i)=>{const lane=Math.floor(i/6),direction=i%2===0?1:-1;g.position.x+=direction*(.34+(i%3)*.08)*dt;if(g.position.x>18)g.position.x=-18;if(g.position.x< -18)g.position.x=18;g.position.z=-6+lane*6+Math.sin(t*.7+i)*.45;g.rotation.y=direction>0?Math.PI/2:-Math.PI/2;walkerLimbs[i].forEach((limb,j)=>limb.rotation.x=Math.sin(t*5+i+j)*.38)});
    renderer.render(scene,camera)};animate();
