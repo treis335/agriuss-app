@@ -567,3 +567,8 @@ h1 em,h2 em{font-style:normal;color:var(--lime)}
  .fair-map-layout:fullscreen .fair-map-search,.fair-map-layout:fullscreen .fair-map-filters{display:none}
 }
 @media(hover:none) and (pointer:coarse){.fair-map-zoom-controls button{min-height:38px}.fair-map-toggle button{min-height:40px}}
+
+.fair-map-empty-selection{padding:24px 12px;text-align:center;border:1px dashed #cbd4c1;background:#f3f4ed;margin-top:8px}
+.fair-map-empty-selection>span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e2ebd5;color:#668344;font-size:16px}
+.fair-map-empty-selection h3{font:800 16px Manrope,sans-serif;margin:12px 0 6px;color:#314333}
+.fair-map-empty-selection p{max-width:260px;margin:0 auto;color:#788073;font-size:10px;line-height:1.7}
