@@ -126,3 +126,49 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Added pointer orbit controls, wheel zoom, selectable stands and selectable thematic zones.
 - Kept the CSS isometric/top-down views as lightweight alternatives.
 - This remains a conceptual model: all geometry and stand data are illustrative and must be replaced with a measured site plan before operational use.
+
+
+### Expanded 3D fair experience
+- Expanded the Three.js fair scene with a moving crowd of low-poly visitors, animated walking limbs, additional agricultural machinery and animated tractor movement.
+- Added a first-person walking mode with pointer-lock mouse look, WASD/arrow-key movement, sprint with Shift, and ESC to release the mouse.
+- Simplified overview navigation: drag to orbit, scroll to zoom, and direct click to inspect a stand or thematic area.
+- Added fullscreen mode for the interactive map, with a responsive layout that keeps the scene and key controls accessible.
+- The 3D scene remains an illustrative concept. People, vehicle movement, machinery, stands and circulation routes are visual demonstrations, not a confirmed event layout or operational simulation.
+
+
+### Ajustes da experiência imersiva (dezembro de 2026)
+- Corrigida a direção horizontal do rato no modo de primeira pessoa: mover o rato para a direita faz agora a câmara olhar para a direita.
+- Reposicionadas as pernas e adicionados sapatos aos visitantes 3D para assentar visualmente no terreno, eliminando o efeito de levitação.
+- Adicionados pequenos elementos de escala humana ao recinto: iluminação, bancos e bandeirolas.
+- Incluído um movimento vertical muito subtil da câmara durante a caminhada para reforçar a sensação de deslocação.
+- Estes elementos continuam a ser ilustrativos; a disposição do recinto não representa uma planta técnica validada.
+
+
+### Atmosfera e detalhe visual do recinto
+- Substituída a superfície lisa do terreno por uma textura procedural de relva, com variação subtil de cor e pequenos tufos nas margens.
+- Melhorados os stands com coberturas de lona, testeira frontal, balcões e caixas de exposição para lhes dar escala e aspeto de feira.
+- Ajustada a altura dos visitantes para aproximar os pés do nível do terreno e alinhada a orientação dos modelos com o sentido de marcha.
+- Reduzida a intensidade das luzes decorativas para uma iluminação mais natural.
+- Texturas e elementos são gerados localmente na cena; continuam a ser representações ilustrativas e não correspondem à implantação real do recinto.
+
+
+### Céu e ambiente dinâmico — dezembro de 2026
+- Criado um céu atmosférico com gradiente de horizonte, disco solar e brilho suave.
+- Adicionadas nuvens volumétricas que atravessam lentamente o céu, com movimento contínuo e discreto.
+- Ajustada suavemente a intensidade da luz solar e da luz de preenchimento para evitar uma iluminação completamente estática.
+- A atmosfera é uma simulação visual diurna; não representa meteorologia real nem previsão do tempo.
+
+
+### Movimento ambiental avançado — dezembro de 2026
+- Adicionado vento subtil às copas das árvores e às bandeirolas.
+- As nuvens projetam sombras suaves que se deslocam sobre o terreno.
+- Criado um efeito discreto de poeira junto à exposição de maquinaria, com partículas reutilizadas para limitar o custo de renderização.
+- Estes efeitos são puramente atmosféricos e não simulam condições meteorológicas reais.
+
+
+### Mobile and interaction polish — December 2026
+- Added a touch joystick for first-person movement on phones and tablets; dragging on the right side of the scene adjusts the camera view.
+- Reduced rendering pixel ratio and disabled real-time shadows on small screens to improve battery use and frame rate.
+- Improved mobile control sizing and fullscreen layout spacing.
+- Made stand and zone selections toggle off when tapped again, with a clear empty-selection state.
+- Manual interaction pauses ambient map rotation so the scene does not keep moving while someone is trying to inspect it.
