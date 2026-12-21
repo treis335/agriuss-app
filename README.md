@@ -157,3 +157,10 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Adicionadas nuvens volumétricas que atravessam lentamente o céu, com movimento contínuo e discreto.
 - Ajustada suavemente a intensidade da luz solar e da luz de preenchimento para evitar uma iluminação completamente estática.
 - A atmosfera é uma simulação visual diurna; não representa meteorologia real nem previsão do tempo.
+
+
+### Movimento ambiental avançado — dezembro de 2026
+- Adicionado vento subtil às copas das árvores e às bandeirolas.
+- As nuvens projetam sombras suaves que se deslocam sobre o terreno.
+- Criado um efeito discreto de poeira junto à exposição de maquinaria, com partículas reutilizadas para limitar o custo de renderização.
+- Estes efeitos são puramente atmosféricos e não simulam condições meteorológicas reais.
