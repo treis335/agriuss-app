@@ -20,7 +20,7 @@ const booths:Booth[]=[
 const filters=["Todos","Disponível","Reservado","Ocupado"] as const;
 const zones=[{id:"maquinas",name:"Exposição de máquinas",detail:"Área conceptual para tratores, alfaias e demonstrações de equipamentos.",tag:"ZONA M01"},{id:"gastronomia",name:"Gastronomia",detail:"Espaço conceptual para restauração, produtores alimentares e convívio.",tag:"ZONA G01"},{id:"atividades",name:"Palco e atividades",detail:"Área conceptual para apresentações, conversas e atividades da feira.",tag:"ZONA E01"}];
 export default function MapaFeiraPage(){
- const [selectedId,setSelectedId]=useState("A03"),[filter,setFilter]=useState<(typeof filters)[number]>("Todos"),[view,setView]=useState<"3d"|"top"|"immersive">("immersive"),[demo,setDemo]=useState(false),[search,setSearch]=useState(""),[zoom,setZoom]=useState(1),[selectedZone,setSelectedZone]=useState("maquinas"),[autoTour,setAutoTour]=useState(true),[firstPerson,setFirstPerson]=useState(false);
+ const [selectedId,setSelectedId]=useState("A03"),[filter,setFilter]=useState<(typeof filters)[number]>("Todos"),[view,setView]=useState<"3d"|"top"|"immersive">("immersive"),[demo,setDemo]=useState(false),[search,setSearch]=useState(""),[zoom,setZoom]=useState(1),[selectedZone,setSelectedZone]=useState("maquinas"),[autoTour,setAutoTour]=useState(false),[firstPerson,setFirstPerson]=useState(false);
  const layoutRef=useRef<HTMLDivElement>(null);
  const selected=booths.find(b=>b.id===selectedId)??null;
  const visible=useMemo(()=>booths.filter(b=>(filter==="Todos"||b.status===filter)&&`${b.id} ${b.category} ${b.name}`.toLowerCase().includes(search.toLowerCase())),[filter,search]);
