@@ -126,3 +126,11 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Added pointer orbit controls, wheel zoom, selectable stands and selectable thematic zones.
 - Kept the CSS isometric/top-down views as lightweight alternatives.
 - This remains a conceptual model: all geometry and stand data are illustrative and must be replaced with a measured site plan before operational use.
+
+
+### Expanded 3D fair experience
+- Expanded the Three.js fair scene with a moving crowd of low-poly visitors, animated walking limbs, additional agricultural machinery and animated tractor movement.
+- Added a first-person walking mode with pointer-lock mouse look, WASD/arrow-key movement, sprint with Shift, and ESC to release the mouse.
+- Simplified overview navigation: drag to orbit, scroll to zoom, and direct click to inspect a stand or thematic area.
+- Added fullscreen mode for the interactive map, with a responsive layout that keeps the scene and key controls accessible.
+- The 3D scene remains an illustrative concept. People, vehicle movement, machinery, stands and circulation routes are visual demonstrations, not a confirmed event layout or operational simulation.
