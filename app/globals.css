@@ -575,5 +575,5 @@ h1 em,h2 em{font-style:normal;color:var(--lime)}
 
 /* Orbit only while the user holds and drags */
 .fair-map-3d-host canvas{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.fair-map-3d-scene.is-dragging .fair-map-3d-host canvas{cursor:grabbing}
+.fair-map-3d-host.is-dragging canvas{cursor:grabbing}
 @media(hover:none) and (pointer:coarse){.fair-map-3d-host canvas{cursor:default}}
