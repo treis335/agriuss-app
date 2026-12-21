@@ -25,7 +25,7 @@ export default function Home() {
           <a href="#sobre" onClick={() => setMenuOpen(false)}>A feira</a>
           <a href="/descobrir" onClick={() => setMenuOpen(false)}>Descobrir</a>
           <a href="/novidades" onClick={() => setMenuOpen(false)}>Novidades</a>
-          <a href="#participar" onClick={() => setMenuOpen(false)}>Participar</a>
+          <a href="/participar" onClick={() => setMenuOpen(false)}>Participar</a>
           <a href="/portal" onClick={() => setMenuOpen(false)}>Portal</a>
           <a className="nav-cta" href="#contacto" onClick={() => setMenuOpen(false)}>Fala connosco <span>↗</span></a>
         </nav>

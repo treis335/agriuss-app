@@ -38,6 +38,7 @@ The contact form is currently a front-end interaction only. Before production, c
 The product is evolving from a promotional website into a shared event portal for visitors, exhibitors, sponsors, partners and the organizing team.
 
 ### Public journeys
+- Dedicated participation hub at `/participar`, presenting five plain-language ways to get involved: exhibit, produce, sponsor, propose an activity or help the team. It clearly states that dates and conditions are not yet announced and that current forms are demonstrative only.
 - Main event presentation and discovery.
 - Interactive discovery guide at `/descobrir`, with searchable and filterable proposed thematic areas. All areas are clearly labelled as concepts under development.
 - Public progress journal at `/novidades`, separating confirmed foundations (association, available land and organizing team) from items still being prepared (dates, programme and participant onboarding). Filter controls are client-side only.
