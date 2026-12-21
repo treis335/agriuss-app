@@ -150,3 +150,10 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Ajustada a altura dos visitantes para aproximar os pés do nível do terreno e alinhada a orientação dos modelos com o sentido de marcha.
 - Reduzida a intensidade das luzes decorativas para uma iluminação mais natural.
 - Texturas e elementos são gerados localmente na cena; continuam a ser representações ilustrativas e não correspondem à implantação real do recinto.
+
+
+### Céu e ambiente dinâmico — dezembro de 2026
+- Criado um céu atmosférico com gradiente de horizonte, disco solar e brilho suave.
+- Adicionadas nuvens volumétricas que atravessam lentamente o céu, com movimento contínuo e discreto.
+- Ajustada suavemente a intensidade da luz solar e da luz de preenchimento para evitar uma iluminação completamente estática.
+- A atmosfera é uma simulação visual diurna; não representa meteorologia real nem previsão do tempo.
