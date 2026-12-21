@@ -485,3 +485,38 @@ h1 em,h2 em{font-style:normal;color:var(--lime)}
 .fair-map-search{display:flex;align-items:center;gap:9px;padding:10px 11px;background:#f0f0e9;border:1px solid #e1e3d8;margin:9px 0 3px;color:#829b43}.fair-map-search span{font-size:19px}.fair-map-search input{width:100%;border:0;outline:0;background:transparent;font-size:10px;color:var(--ink)}.fair-map-no-results{padding:18px 8px;font-size:10px;line-height:1.7;color:#788073}
 .fair-map-zoom-controls button:focus-visible,.fair-map-zone:focus-visible,.fair-map-search input:focus-visible{outline:3px solid #829b43;outline-offset:3px}
 @media(max-width:650px){.fair-map-zoom-controls{right:7px;top:7px;gap:3px}.fair-map-zoom-controls button{min-width:28px;height:28px}.fair-map-zone{font-size:5px;padding:5px 6px}.fair-map-stats span{font-size:7px}.fair-map-zone-info{padding:11px 13px}}
+
+/* Immersive 3D atmosphere — subtle motion, no heavy canvas dependency */
+.fair-map-ground.is-auto-tour.is-3d{animation:fair-map-camera-drift 19s ease-in-out infinite alternate;transform-origin:50% 50%;will-change:transform}
+.fair-map-grass{overflow:hidden}
+.fair-map-grass:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,rgba(226,241,165,.23),transparent 30%),radial-gradient(ellipse at 78% 72%,rgba(255,255,255,.19),transparent 28%),linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 48%,transparent 60%);animation:fair-map-light-sweep 17s ease-in-out infinite alternate}
+.fair-map-atmosphere{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.fair-map-atmosphere i{position:absolute;width:5px;height:5px;border-radius:50%;background:#f6f1c8;box-shadow:0 0 12px 4px rgba(245,239,181,.28);opacity:0;animation:fair-map-firefly 8s ease-in-out infinite}
+.fair-map-atmosphere i:nth-child(1){left:14%;top:30%;animation-delay:-1s}.fair-map-atmosphere i:nth-child(2){left:30%;top:72%;animation-delay:-4s}.fair-map-atmosphere i:nth-child(3){left:67%;top:24%;animation-delay:-2.5s}.fair-map-atmosphere i:nth-child(4){left:85%;top:58%;animation-delay:-6s}.fair-map-atmosphere i:nth-child(5){left:52%;top:84%;animation-delay:-3.5s}.fair-map-atmosphere i:nth-child(6){left:43%;top:14%;animation-delay:-5s}
+.fair-map-sunbeam{position:absolute;z-index:3;inset:-40% auto -40% -55%;width:30%;pointer-events:none;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,215,.12),transparent);animation:fair-map-sunbeam 13s ease-in-out infinite}
+.fair-map-tractor{animation:fair-map-tractor-float 4.5s ease-in-out infinite;transform-origin:50% 80%;filter:drop-shadow(0 7px 4px rgba(31,53,30,.24))}
+.tractor-two{animation-delay:-2.2s}
+.fair-map-stage,.fair-map-foodcourt{animation:fair-map-zone-breathe 5s ease-in-out infinite}
+.fair-map-foodcourt{animation-delay:-2.5s}
+.fair-map-stand .stand-roof{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.fair-map-stand:not(.is-selected){animation:fair-map-stand-enter .75s both}
+.fair-map-stand:nth-of-type(3n){animation-delay:.08s}.fair-map-stand:nth-of-type(4n){animation-delay:.16s}
+.fair-map-stand.is-selected .stand-roof{animation:fair-map-selected-pulse 2.8s ease-in-out infinite}
+.fair-map-road:before{background-image:linear-gradient(90deg,rgba(255,255,255,.18) 0 13px,transparent 13px 25px);background-size:25px 2px;animation:fair-map-road-flow 8s linear infinite}
+.fair-map-toggle button{transition:background .25s,color .25s,transform .25s}
+.fair-map-toggle button:hover{transform:translateY(-2px)}
+.fair-map-zone{transition:transform .25s,box-shadow .25s,background .25s}
+.fair-map-zone:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 9px 18px rgba(25,45,28,.25)}
+.fair-map-zoom-controls button{transition:transform .2s,background .2s}
+.fair-map-zoom-controls button:hover{transform:translateY(-2px);background:#dce8c5}
+@keyframes fair-map-camera-drift{0%{transform:perspective(1100px) rotateX(53deg) rotateZ(-27deg) scale(var(--map-zoom,.84)) translate3d(-.35%,.2%,0)}100%{transform:perspective(1100px) rotateX(51.5deg) rotateZ(-25.8deg) scale(var(--map-zoom,.84)) translate3d(.35%,-.2%,0)}}
+@keyframes fair-map-light-sweep{0%{transform:translate3d(-3%,0,0) rotate(-4deg);opacity:.55}100%{transform:translate3d(5%,1%,0) rotate(4deg);opacity:1}}
+@keyframes fair-map-firefly{0%,100%{opacity:0;transform:translate3d(0,8px,0) scale(.5)}35%,65%{opacity:.7;transform:translate3d(8px,-13px,0) scale(1)}}
+@keyframes fair-map-sunbeam{0%{left:-55%;opacity:0}20%{opacity:.8}80%{opacity:.5}100%{left:125%;opacity:0}}
+@keyframes fair-map-tractor-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:-1deg}}
+@keyframes fair-map-zone-breathe{0%,100%{filter:drop-shadow(0 4px 3px rgba(27,48,29,.12))}50%{filter:drop-shadow(0 9px 8px rgba(27,48,29,.2))}}
+@keyframes fair-map-stand-enter{from{opacity:0;scale:.78}to{opacity:1;scale:1}}
+@keyframes fair-map-selected-pulse{0%,100%{box-shadow:0 10px 0 #617c3c,0 18px 22px rgba(35,48,29,.25)}50%{box-shadow:0 10px 0 #617c3c,0 18px 29px rgba(35,48,29,.4),0 0 0 7px rgba(212,239,106,.14)}}
+@keyframes fair-map-road-flow{to{background-position:100px 0}}
+@media(prefers-reduced-motion:reduce){.fair-map-ground.is-auto-tour.is-3d,.fair-map-grass:after,.fair-map-atmosphere i,.fair-map-sunbeam,.fair-map-tractor,.fair-map-stage,.fair-map-foodcourt,.fair-map-stand:not(.is-selected),.fair-map-stand.is-selected .stand-roof,.fair-map-road:before{animation:none!important;transition:none!important}}
+@media(max-width:650px){.fair-map-ground.is-auto-tour.is-3d{animation-duration:26s}.fair-map-atmosphere i{width:3px;height:3px}}

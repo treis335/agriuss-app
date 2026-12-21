@@ -112,3 +112,10 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Added searchable stand inventory and live counters for available, reserved and occupied example spaces.
 - Added zoom in/out/reset controls and selectable thematic areas for machinery, gastronomy and activities.
 - Zone descriptions and all stand data remain illustrative. No real availability, booking, payment or data storage is connected.
+
+
+### Immersive fair map — motion pass
+- Added an optional ambient camera drift in the isometric view, subtle moving light, atmospheric particles and soft animated shadows.
+- Added gentle movement to the tractor display, activity and food zones, stand selection and road markings.
+- Added a one-tap motion toggle and respected the operating system's reduced-motion preference.
+- This remains a lightweight CSS/isometric prototype, not a surveyed or physically accurate 3D model. A true WebGL/Three.js scene can follow once the real site dimensions and layout are available.
