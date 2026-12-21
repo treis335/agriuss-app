@@ -110,9 +110,9 @@ export default function Home() {
           <p>Estamos a construir a Agriusseira 2027. Se tens uma marca, um projeto, uma ideia ou vontade de apoiar, queremos conhecer-te.</p>
         </div>
         <div className="participate-links">
-          <a href="#contacto"><span className="participate-number">01</span><span className="participate-label">Quero patrocinar</span><span className="participate-arrow">↗</span></a>
-          <a href="#contacto"><span className="participate-number">02</span><span className="participate-label">Quero expor</span><span className="participate-arrow">↗</span></a>
-          <a href="#contacto"><span className="participate-number">03</span><span className="participate-label">Quero propor uma atividade</span><span className="participate-arrow">↗</span></a>
+          <a href="/patrocinar"><span className="participate-number">01</span><span className="participate-label">Quero patrocinar</span><span className="participate-arrow">↗</span></a>
+          <a href="/portal"><span className="participate-number">02</span><span className="participate-label">Quero expor</span><span className="participate-arrow">↗</span></a>
+          <a href="/portal"><span className="participate-number">03</span><span className="participate-label">Quero propor uma atividade</span><span className="participate-arrow">↗</span></a>
         </div>
       </section>
 
