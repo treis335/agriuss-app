@@ -40,6 +40,7 @@ The product is evolving from a promotional website into a shared event portal fo
 ### Public journeys
 - Main event presentation and discovery.
 - Interactive discovery guide at `/descobrir`, with searchable and filterable proposed thematic areas. All areas are clearly labelled as concepts under development.
+- Public progress journal at `/novidades`, separating confirmed foundations (association, available land and organizing team) from items still being prepared (dates, programme and participant onboarding). Filter controls are client-side only.
 - Guided portal at `/portal`: seven plain-language participation paths (visitor, exhibitor, sponsor, producer, activity idea, partner and organizing team), with contextual next steps and a simple FAQ. Selection is interactive and keyboard-accessible.
 - Dedicated sponsor conversion journey at `/patrocinar`: value proposition, partnership benefits, indicative sponsorship levels without invented prices, conversion steps and an expression-of-interest form.
 - Portal entry point at `/portal`, segmenting visitors, exhibitors, sponsors, partners and organizers.
