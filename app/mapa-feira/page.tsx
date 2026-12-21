@@ -26,7 +26,9 @@ export default function MapaFeiraPage(){
  const visible=useMemo(()=>booths.filter(b=>(filter==="Todos"||b.status===filter)&&`${b.id} ${b.category} ${b.name}`.toLowerCase().includes(search.toLowerCase())),[filter,search]);
  const counts=useMemo(()=>({available:booths.filter(b=>b.status==="Disponível").length,reserved:booths.filter(b=>b.status==="Reservado").length,occupied:booths.filter(b=>b.status==="Ocupado").length}),[]);
  const zone=zones.find(z=>z.id===selectedZone)??null;
- const select=useCallback((id:string)=>{setSelectedId(current=>current===id?"":id);setDemo(false)},[]);\n const toggleZone=useCallback((id:string)=>setSelectedZone(current=>current===id?"":id),[]);\n const pauseAutoTour=useCallback(()=>setAutoTour(false),[]);
+ const select=useCallback((id:string)=>{setSelectedId(current=>current===id?"":id);setDemo(false)},[]);
+ const toggleZone=useCallback((id:string)=>setSelectedZone(current=>current===id?"":id),[]);
+ const pauseAutoTour=useCallback(()=>setAutoTour(false),[]);
  return <main className="fair-map-page">
  <header className="portal-top"><Link className="brand" href="/"><span className="brand-mark">A<span>.</span></span><span className="brand-name">AGRIUSSEIRA<small>USSEIRA · ÓBIDOS</small></span></Link><div className="portal-top-actions"><Link className="portal-back" href="/participar">Participar ↗</Link><Link className="portal-back" href="/portal">Portal ↗</Link><Link className="portal-back" href="/">← Início</Link></div></header>
  <section className="fair-map-intro"><span className="portal-eyebrow"><span className="portal-live-dot"/> EXPERIÊNCIA INTERATIVA · MODO DE TESTE</span><h1>Imagina a feira.<br/><em>Explora o espaço.</em></h1><p>Uma primeira ideia de como poderá ser a Agriusseira vista de dentro. Explore o recinto, aproxime-se dos espaços e descubra cada zona.</p><div className="fair-map-meta">PLANTA CONCEPTUAL <i/> ESPAÇOS E PREÇOS FICTÍCIOS <i/> NÃO REPRESENTA O TERRENO REAL</div></section>
