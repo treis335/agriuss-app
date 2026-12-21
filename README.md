@@ -119,3 +119,10 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Added gentle movement to the tractor display, activity and food zones, stand selection and road markings.
 - Added a one-tap motion toggle and respected the operating system's reduced-motion preference.
 - This remains a lightweight CSS/isometric prototype, not a surveyed or physically accurate 3D model. A true WebGL/Three.js scene can follow once the real site dimensions and layout are available.
+
+
+### Real-time 3D map prototype
+- Added a dedicated Three.js scene with perspective camera, lighting, fog, shadows, terrain, roads, trees, exhibition stands, activity/food areas and simplified tractor models.
+- Added pointer orbit controls, wheel zoom, selectable stands and selectable thematic zones.
+- Kept the CSS isometric/top-down views as lightweight alternatives.
+- This remains a conceptual model: all geometry and stand data are illustrative and must be replaced with a measured site plan before operational use.
