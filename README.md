@@ -134,3 +134,11 @@ The thematic areas and copy currently shown on the website are positioning conce
 - Simplified overview navigation: drag to orbit, scroll to zoom, and direct click to inspect a stand or thematic area.
 - Added fullscreen mode for the interactive map, with a responsive layout that keeps the scene and key controls accessible.
 - The 3D scene remains an illustrative concept. People, vehicle movement, machinery, stands and circulation routes are visual demonstrations, not a confirmed event layout or operational simulation.
+
+
+### Ajustes da experiência imersiva (dezembro de 2026)
+- Corrigida a direção horizontal do rato no modo de primeira pessoa: mover o rato para a direita faz agora a câmara olhar para a direita.
+- Reposicionadas as pernas e adicionados sapatos aos visitantes 3D para assentar visualmente no terreno, eliminando o efeito de levitação.
+- Adicionados pequenos elementos de escala humana ao recinto: iluminação, bancos e bandeirolas.
+- Incluído um movimento vertical muito subtil da câmara durante a caminhada para reforçar a sensação de deslocação.
+- Estes elementos continuam a ser ilustrativos; a disposição do recinto não representa uma planta técnica validada.
