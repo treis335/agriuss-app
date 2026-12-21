@@ -23,8 +23,10 @@ export default function Home() {
         </button>
         <nav className={menuOpen ? "nav nav-open" : "nav"}>
           <a href="#sobre" onClick={() => setMenuOpen(false)}>A feira</a>
+          <a href="/descobrir" onClick={() => setMenuOpen(false)}>Descobrir</a>
           <a href="#experiencias" onClick={() => setMenuOpen(false)}>O que vais encontrar</a>
           <a href="#participar" onClick={() => setMenuOpen(false)}>Participar</a>
+          <a href="/descobrir" onClick={() => setMenuOpen(false)}>Descobrir</a>
           <a href="/portal" onClick={() => setMenuOpen(false)}>Portal</a>
           <a className="nav-cta" href="#contacto" onClick={() => setMenuOpen(false)}>Fala connosco <span>↗</span></a>
         </nav>
