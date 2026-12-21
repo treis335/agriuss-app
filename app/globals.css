@@ -453,7 +453,27 @@ h1 em,h2 em{font-style:normal;color:var(--lime)}
 .fair-map-next .discover-cta-link{grid-column:2;justify-self:start}
 .fair-map-stand:focus-visible,.fair-map-list-item:focus-visible,.fair-map-toggle button:focus-visible,.fair-map-filters button:focus-visible{outline:3px solid #d4ef6a;outline-offset:3px}
 @media(max-width:1050px){.fair-map-layout{grid-template-columns:1fr}.fair-map-side{position:static;max-height:none}.fair-map-list{max-height:220px}.fair-map-canvas{height:600px}}
-@media(max-width:650px){.fair-map-intro{padding:65px 7% 55px}.fair-map-intro h1{font-size:clamp(54px,14vw,76px)}.fair-map-workspace{padding:55px 4% 65px}.fair-map-toolbar{align-items:flex-start;flex-direction:column}.fair-map-canvas{height:430px}.fair-map-ground{width:92%;height:74%;left:4%;top:13%}.fair-map-ground.is-3d{transform:perspective(900px) rotateX(53deg) rotateZ(-27deg) scale(var(--map-zoom,.77)).fair-map-ground.is-top{transform:scale(var(--map-zoom,.97)).fair-map-stand{width:12%;height:13%}.stand-label{font-size:7px}.fair-map-tractor{font-size:23px}.fair-map-tractor small,.fair-map-stage small,.fair-map-foodcourt small{font-size:5px}.fair-map-legend{gap:10px;padding:13px}.fair-map-legend>span{font-size:8px}.fair-map-legend small{width:100%;margin-left:0}.fair-map-side{padding:17px}.fair-map-next{display:block;padding:65px 7%}.fair-map-next>p{margin:25px 0}.fair-map-next .discover-cta-link{width:100%}}
+@media(max-width:650px){
+ .fair-map-intro{padding:65px 7% 55px}
+ .fair-map-intro h1{font-size:clamp(54px,14vw,76px)}
+ .fair-map-workspace{padding:55px 4% 65px}
+ .fair-map-toolbar{align-items:flex-start;flex-direction:column}
+ .fair-map-canvas{height:430px}
+ .fair-map-ground{width:92%;height:74%;left:4%;top:13%}
+ .fair-map-ground.is-3d{transform:perspective(900px) rotateX(53deg) rotateZ(-27deg) scale(var(--map-zoom,.77))}
+ .fair-map-ground.is-top{transform:scale(var(--map-zoom,.97))}
+ .fair-map-stand{width:12%;height:13%}
+ .stand-label{font-size:7px}
+ .fair-map-tractor{font-size:23px}
+ .fair-map-tractor small,.fair-map-stage small,.fair-map-foodcourt small{font-size:5px}
+ .fair-map-legend{gap:10px;padding:13px}
+ .fair-map-legend>span{font-size:8px}
+ .fair-map-legend small{width:100%;margin-left:0}
+ .fair-map-side{padding:17px}
+ .fair-map-next{display:block;padding:65px 7%}
+ .fair-map-next>p{margin:25px 0}
+ .fair-map-next .discover-cta-link{width:100%}
+}
 @media(prefers-reduced-motion:reduce){.fair-map-ground,.stand-roof{transition:none}}
 
 /* Map exploration controls and zone interactions */
