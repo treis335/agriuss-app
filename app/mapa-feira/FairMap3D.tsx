@@ -2,14 +2,14 @@
 import {useEffect,useRef} from "react";
 import * as THREE from "three";
 type Booth={id:string;status:"Disponível"|"Reservado"|"Ocupado";category:string;x:number;y:number;kind:string};
-type Props={booths:Booth[];selectedId:string;selectedZone:string;onSelectStand:(id:string)=>void;onSelectZone:(id:string)=>void;autoTour:boolean};
+type Props={booths:Booth[];selectedId:string;selectedZone:string;zoom:number;onSelectStand:(id:string)=>void;onSelectZone:(id:string)=>void;autoTour:boolean};
 const colors={Disponível:0xb8d68b,Reservado:0xe8c36c,Ocupado:0x9ca99a};
 function material(color:number,roughness=.86){return new THREE.MeshStandardMaterial({color,roughness})}
-export default function FairMap3D({booths,selectedId,selectedZone,onSelectStand,onSelectZone,autoTour}:Props){
- const host=useRef<HTMLDivElement>(null), api=useRef<{camera:THREE.PerspectiveCamera;target:THREE.Vector3;renderer:THREE.WebGLRenderer}|null>(null),standObjects=useRef<Map<string,THREE.Group>>(new Map()),zoneObjects=useRef<Map<string,THREE.Group>>(new Map());
+export default function FairMap3D({booths,selectedId,selectedZone,zoom,onSelectStand,onSelectZone,autoTour}:Props){
+ const host=useRef<HTMLDivElement>(null), api=useRef<{camera:THREE.PerspectiveCamera;target:THREE.Vector3;renderer:THREE.WebGLRenderer}|null>(null),radiusRef=useRef(48),zoomRef=useRef(zoom),standObjects=useRef<Map<string,THREE.Group>>(new Map()),zoneObjects=useRef<Map<string,THREE.Group>>(new Map());
  useEffect(()=>{
   const root=host.current;if(!root)return;
-  let disposed=false,frame=0,dragging=false,moved=false,lastX=0,lastY=0,theta=-.68,phi=1.02,radius=48;
+  let disposed=false,frame=0,dragging=false,moved=false,lastX=0,lastY=0,theta=-.68,phi=1.02;
   standObjects.current.clear();zoneObjects.current.clear();const scene=new THREE.Scene();scene.background=new THREE.Color(0xdce6d5);scene.fog=new THREE.Fog(0xdce6d5,48,105);
   const camera=new THREE.PerspectiveCamera(42,1,.1,180);const target=new THREE.Vector3(0,0,0);
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;root.appendChild(renderer.domElement);
@@ -44,18 +44,19 @@ export default function FairMap3D({booths,selectedId,selectedZone,onSelectStand,
   const roof=new THREE.Mesh(new THREE.ConeGeometry(3.9,1.4,4),material(0x9b4936));roof.rotation.y=Math.PI/4;roof.position.set(0,2.75,-13);roof.scale.set(1,1,.65);roof.castShadow=true;scene.add(roof);
   const clickable=standMeshes;const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
   const resize=()=>{const w=root.clientWidth||800,h=root.clientHeight||600;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};resize();
-  const updateCamera=()=>{camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)};
+  const updateCamera=()=>{const radius=radiusRef.current;camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)};
   updateCamera();
   const down=(e:PointerEvent)=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;root.setPointerCapture(e.pointerId);root.classList.add("is-dragging")};
   const move=(e:PointerEvent)=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;theta-=dx*.006;phi=THREE.MathUtils.clamp(phi+dy*.005,.38,1.42);lastX=e.clientX;lastY=e.clientY;updateCamera()};
   const up=(e:PointerEvent)=>{if(!dragging)return;dragging=false;root.classList.remove("is-dragging");if(!moved){const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(clickable,true)[0];if(hit){let o:THREE.Object3D|null=hit.object;while(o&&!o.userData.kind&&!o.userData.standId)o=o.parent;if(o?.userData.standId)onSelectStand(o.userData.standId);else if(o?.userData.kind==="zone")onSelectZone(o.userData.id)}}};
-  const wheel=(e:WheelEvent)=>{e.preventDefault();radius=THREE.MathUtils.clamp(radius+e.deltaY*.025,25,72);updateCamera()};
+  const wheel=(e:WheelEvent)=>{e.preventDefault();radiusRef.current=THREE.MathUtils.clamp(radiusRef.current+e.deltaY*.025,25,72);updateCamera()};
   renderer.domElement.addEventListener("pointerdown",down);renderer.domElement.addEventListener("pointermove",move);renderer.domElement.addEventListener("pointerup",up);renderer.domElement.addEventListener("pointercancel",up);renderer.domElement.addEventListener("wheel",wheel,{passive:false});
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(root);
   const clock=new THREE.Clock();
   const animate=()=>{if(disposed)return;frame=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(autoTour&&!dragging){theta=-.68+Math.sin(t*.09)*.09;updateCamera()}tractors.forEach((v,i)=>{v.position.y=.035+Math.sin(t*1.6+i)*.035});renderer.render(scene,camera)};animate();
   return ()=>{disposed=true;cancelAnimationFrame(frame);resizeObserver.disconnect();renderer.domElement.removeEventListener("pointerdown",down);renderer.domElement.removeEventListener("pointermove",move);renderer.domElement.removeEventListener("pointerup",up);renderer.domElement.removeEventListener("pointercancel",up);renderer.domElement.removeEventListener("wheel",wheel);scene.traverse(o=>{if(o instanceof THREE.Mesh)o.geometry.dispose();if(o instanceof THREE.Mesh||o instanceof THREE.Sprite){const m=o.material;if(Array.isArray(m))m.forEach(x=>x.dispose());else m.dispose()}});renderer.dispose();renderer.domElement.remove();api.current=null};
  },[booths,onSelectStand,onSelectZone,autoTour]);
+ useEffect(()=>{const previous=zoomRef.current;zoomRef.current=zoom;radiusRef.current=THREE.MathUtils.clamp(radiusRef.current*previous/zoom,25,72);const current=api.current;if(current){const direction=current.camera.position.clone().sub(current.target).normalize();current.camera.position.copy(current.target.clone().add(direction.multiplyScalar(radiusRef.current)));current.camera.lookAt(current.target)}},[zoom]);
  useEffect(()=>{standObjects.current.forEach((group,id)=>{const active=id===selectedId;group.scale.setScalar(active?1.12:1);group.traverse(o=>{if(o instanceof THREE.Mesh&&o.material instanceof THREE.MeshStandardMaterial){o.material.emissive.setHex(active?0x314b16:0x000000);o.material.emissiveIntensity=active?.28:0}})});zoneObjects.current.forEach((group,id)=>{group.scale.setScalar(id===selectedZone?1.1:1)});},[selectedId,selectedZone]);
  return <div className="fair-map-3d-scene"><div className="fair-map-3d-hint"><span>✥</span> Arraste para rodar · scroll para aproximar · toque num espaço para explorar</div><div className="fair-map-3d-host" ref={host} role="img" aria-label="Planta tridimensional interativa e conceptual da feira agrícola"/></div>
 }
