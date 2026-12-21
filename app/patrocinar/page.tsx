@@ -58,7 +58,7 @@ export default function SponsorPage() {
       <div className="sponsor-form-wrap">
         <span className="portal-eyebrow">VAMOS CONVERSAR</span><h2>Comece por nos<br/>contar a sua ideia.</h2>
         <p className="sponsor-section-intro">Este primeiro contacto não representa um compromisso. Serve para percebermos o interesse e prepararmos uma conversa adequada.</p>
-        {sent ? <div className="sponsor-confirm"><h3>Obrigado pelo interesse.</h3><p>Este formulário ainda está em demonstração e não enviou nem guardou os seus dados. A ligação segura ao sistema de candidaturas será ativada antes da abertura oficial.</p><a className="sponsor-button" href="/">Voltar à feira ↗</a></div> :
+        {sent ? <div className="sponsor-confirm"><h3>Obrigado pelo interesse.</h3><p>Este formulário ainda está em demonstração e não enviou nem guardou os seus dados. A ligação segura ao sistema de candidaturas será ativada antes da abertura oficial.</p><Link className="sponsor-button" href="/">Voltar à feira ↗</Link></div> :
         <form className="sponsor-form" onSubmit={submit}>
           <label>EMPRESA / ORGANIZAÇÃO<input name="company" required placeholder="Nome da empresa"/></label>
           <label>WEBSITE (OPCIONAL)<input name="website" type="url" placeholder="https://"/></label>
